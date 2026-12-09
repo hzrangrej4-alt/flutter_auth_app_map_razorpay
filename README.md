@@ -1,70 +1,89 @@
-# Flowly — Splash, Login & Register (Flutter)
+# HiddenBite
 
-A clean, ready-to-run Flutter app with three screens:
+A full-featured Flutter food delivery and restaurant discovery application with user authentication, interactive OpenStreetMap location picking & delivery tracking, Razorpay payment integration, and a Google Apps Script backend.
 
-- **Splash screen** — animated logo intro, auto-navigates to Login after ~2.4s
-- **Login screen** — email/password with validation, remember me, social login buttons (UI only), link to Register
-- **Register screen** — full name/email/password/confirm with validation, terms checkbox, link back to Login
-- **Home screen** — simple placeholder shown after a successful login/register, with logout
+## Features
 
-## Project structure
+- **Authentication & Account Management**
+  - Animated splash screen with automatic session check
+  - Login, registration, email verification, and forgot-password flows
+  - Profile management, edit profile, and email updates
+- **Restaurant Discovery & Ordering**
+  - Browse popular restaurants, food categories, and promo banners
+  - Search restaurants and menu items
+  - Restaurant detail view with categorized menus, veg/non-veg indicators, and reviews
+  - Favorites management
+- **Cart, Coupons & Checkout**
+  - Add/remove items and adjust quantities
+  - Apply promo coupons
+  - Saved delivery addresses
+- **Interactive Maps & Location**
+  - Pick delivery location on an interactive map (`flutter_map` + `latlong2`)
+  - Current GPS location support (`geolocator`)
+  - Live order tracking map view
+- **Payments**
+  - Razorpay checkout integration (`razorpay_web`) supporting Android, iOS, and Web
+- **Orders**
+  - Order history and real-time order tracking screen
+- **Backend**
+  - Serverless Google Apps Script (`backend/Code.gs`) connected via `lib/config.dart`
 
+## Tech Stack
+
+- **Framework:** Flutter (Dart SDK `>=3.0.0 <4.0.0`)
+- **State & Storage:** `shared_preferences`
+- **Networking:** `http`, `url_launcher`
+- **Maps & Location:** `flutter_map`, `latlong2`, `geolocator`
+- **Payments:** `razorpay_web`
+- **Backend:** Google Apps Script (`backend/Code.gs`)
+
+## Project Structure
+
+```text
+├── backend/
+│   └── Code.gs                  # Google Apps Script backend
+├── lib/
+│   ├── config.dart              # Backend Web App URL configuration
+│   ├── main.dart                # App entry point
+│   ├── data/
+│   │   └── delivery_data.dart   # Sample restaurants, menus, and banners
+│   ├── models/                  # Data models (order, restaurant, picked_location)
+│   ├── screens/                 # UI screens (auth, discover, checkout, tracking, profile)
+│   ├── services/                # API, cart, favorites, location, payment, session
+│   ├── theme/
+│   │   └── app_theme.dart       # App colors and theming
+│   └── widgets/                 # Reusable UI components (maps, cards, buttons, inputs)
+└── pubspec.yaml
 ```
-lib/
-  main.dart                  # App entry point, sets up theme + splash as home
-  theme/
-    app_theme.dart           # Colors, text styles, input/theme config
-  widgets/
-    custom_text_field.dart   # Reusable labeled text field with password toggle
-    primary_button.dart      # Reusable gradient button with loading state
-  screens/
-    splash_screen.dart
-    login_screen.dart
-    register_screen.dart
-    home_screen.dart
-pubspec.yaml
-```
 
-## Getting started
+## Getting Started
 
-1. **Install Flutter** if you haven't already: https://docs.flutter.dev/get-started/install
-2. **Unzip this project** and open the folder in your terminal.
-3. Install dependencies:
+### Prerequisites
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (`>=3.0.0 <4.0.0`)
+- A Google account (for deploying `backend/Code.gs` via Google Apps Script)
+- A [Razorpay](https://razorpay.com/) account (for payment testing/live keys)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/<your-username>/<repo-name>.git
+   cd <repo-name>
+   ```
+
+2. **Install dependencies**
    ```bash
    flutter pub get
    ```
-4. Run the app on a connected device/emulator:
+
+3. **Configure the Backend**
+   - Open [Google Apps Script](https://script.google.com/) and create a new project.
+   - Copy the contents of `backend/Code.gs` into the script editor.
+   - Deploy as a **Web app** (**Deploy > New deployment > Web app**) and copy the `/exec` URL.
+   - Paste the URL into `lib/config.dart` (`kApiUrl`).
+
+4. **Run the app**
    ```bash
    flutter run
    ```
-
-## Wiring up real authentication
-
-Right now, both `_handleLogin()` (in `login_screen.dart`) and `_handleRegister()`
-(in `register_screen.dart`) just simulate a network call with `Future.delayed`
-and then navigate to `HomeScreen`. To connect real auth:
-
-1. Replace the `Future.delayed(...)` block with your API call (e.g. using
-   `http`, `dio`, or Firebase Auth).
-2. On success, navigate to `HomeScreen` (or your real app) as already wired up.
-3. On failure, show an error — e.g. with `ScaffoldMessenger.of(context).showSnackBar(...)`.
-
-Example with Firebase Auth (after adding the `firebase_auth` package):
-
-```dart
-try {
-  await FirebaseAuth.instance.signInWithEmailAndPassword(
-    email: _emailController.text.trim(),
-    password: _passwordController.text,
-  );
-  // navigate to home
-} on FirebaseAuthException catch (e) {
-  // show e.message in a SnackBar
-}
-```
-
-## Customizing the design
-
-All colors, gradients, and text styles live in `lib/theme/app_theme.dart` —
-change `AppColors.primary` / `AppColors.secondary` to re-theme the whole app,
-including the splash gradient and buttons.

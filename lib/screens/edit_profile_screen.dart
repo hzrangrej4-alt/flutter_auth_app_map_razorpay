@@ -76,7 +76,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       Navigator.pop(context, true);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(res.message.isNotEmpty ? res.message : 'Saved locally, server sync failed')),
+        SnackBar(
+            content: Text(res.message.isNotEmpty
+                ? res.message
+                : 'Saved locally, server sync failed')),
       );
       Navigator.pop(context, true);
     }
@@ -148,7 +151,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         backgroundColor: Colors.white,
         elevation: 0.5,
         foregroundColor: AppColors.textDark,
-        title: const Text('Edit Profile', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+        title: const Text('Edit Profile',
+            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -166,7 +170,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         backgroundColor: AppColors.primary,
                         child: Text(
                           Session.initial,
-                          style: const TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w900),
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 36,
+                              fontWeight: FontWeight.w900),
                         ),
                       ),
                       const Positioned(
@@ -178,7 +185,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           child: CircleAvatar(
                             backgroundColor: AppColors.primary,
                             radius: 13,
-                            child: Icon(Icons.camera_alt_rounded, size: 14, color: Colors.white),
                           ),
                         ),
                       ),
@@ -189,23 +195,35 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Email Address', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textMuted)),
+                    const Text('Email Address',
+                        style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textMuted)),
                     TextButton(
-                      style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: EdgeInsets.zero),
+                      style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero),
                       onPressed: () async {
                         final updated = await Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => const UpdateEmailScreen()),
+                          MaterialPageRoute(
+                              builder: (_) => const UpdateEmailScreen()),
                         );
                         if (updated == true && mounted) setState(() {});
                       },
-                      child: const Text('Update Email', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 12.5)),
+                      child: const Text('Update Email',
+                          style: TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12.5)),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   decoration: BoxDecoration(
                     color: AppColors.inputFill,
                     borderRadius: BorderRadius.circular(14),
@@ -213,12 +231,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.email_outlined, color: AppColors.textMuted, size: 18),
+                      const Icon(Icons.email_outlined,
+                          color: AppColors.textMuted, size: 18),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text(Session.email, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
+                        child: Text(Session.email,
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 13.5)),
                       ),
-                      const Icon(Icons.verified_rounded, color: Color(0xFF2FAE60), size: 18),
+                      const Icon(Icons.verified_rounded,
+                          color: Color(0xFF2FAE60), size: 18),
                     ],
                   ),
                 ),
@@ -228,7 +250,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   label: 'Full Name',
                   hint: 'Your name',
                   icon: Icons.person_outline_rounded,
-                  validator: (v) => v == null || v.trim().length < 2 ? 'Enter your full name' : null,
+                  validator: (v) => v == null || v.trim().length < 2
+                      ? 'Enter your full name'
+                      : null,
                 ),
                 const SizedBox(height: 16),
                 CustomTextField(
@@ -240,13 +264,23 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 Row(
                   children: [
-                    const Text('Change Password', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textMuted)),
+                    const Text('Change Password',
+                        style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textMuted)),
                     const Spacer(),
                     TextButton(
-                      onPressed: _cpLoading ? null : () => setState(() => _showChangePassword = !_showChangePassword),
+                      onPressed: _cpLoading
+                          ? null
+                          : () => setState(
+                              () => _showChangePassword = !_showChangePassword),
                       child: Text(
                         _showChangePassword ? 'Hide' : 'Change',
-                        style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 12.5),
+                        style: const TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12.5),
                       ),
                     ),
                   ],
@@ -256,7 +290,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   if (_changePasswordStep == 'send') ...[
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
                       decoration: BoxDecoration(
                         color: AppColors.inputFill,
                         borderRadius: BorderRadius.circular(14),
@@ -264,17 +299,22 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.email_outlined, color: AppColors.textMuted, size: 18),
+                          const Icon(Icons.email_outlined,
+                              color: AppColors.textMuted, size: 18),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: Text(Session.email, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
+                            child: Text(Session.email,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 13.5)),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 12),
                     PrimaryButton(
-                      text: _cpLoading ? 'Sending...' : 'Send Verification Code',
+                      text:
+                          _cpLoading ? 'Sending...' : 'Send Verification Code',
                       isLoading: _cpLoading,
                       onPressed: _sendPasswordOtp,
                     ),
